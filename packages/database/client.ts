@@ -1,0 +1,13 @@
+import { createClient } from '@supabase/supabase-js';
+
+export function createSupabaseClient(supabaseUrl: string, supabaseAnonKey: string) {
+  return createClient(supabaseUrl, supabaseAnonKey, {
+    auth: {
+      autoRefreshToken: true,
+      persistSession: true,
+      detectSessionInUrl: true,
+    },
+  });
+}
+
+export type SupabaseClient = ReturnType<typeof createSupabaseClient>;
